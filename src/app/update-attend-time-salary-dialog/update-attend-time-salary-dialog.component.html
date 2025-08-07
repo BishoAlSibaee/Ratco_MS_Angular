@@ -1,0 +1,40 @@
+<div style="width: 100%; height: 100%;">
+    <div class="form">
+        <mat-form-field style="margin-right: 5px; margin-left: 5px; margin-top: 20px; text-align: center;">
+            <mat-label style="color: black; font-size: large; font-weight: bold;  text-align: center;width: 100%; margin: auto;">الموظف</mat-label>
+            <input matInput [disabled]="true" style="color: black; text-align: center;  width: 100%;" [value]="Employee.FirstName +' '+ Employee.LastName" >
+        </mat-form-field><br>
+
+
+        <mat-form-field style="margin-right: 5px; margin-left: 5px; margin-top: 20px; text-align: center;">
+            <mat-label style="color: black; font-size: large; font-weight: bold; width: 90%; ">الراتب القديم</mat-label>
+            <input matInput [disabled]="true" style="color: black; text-align: center;  width: 100%;" [value]="Employee.Salary">
+        </mat-form-field>
+        <mat-form-field style="margin-right: 5px; margin-left: 5px; margin-top: 20px; text-align: center;">
+            <mat-label style="color: black; font-size: large; font-weight: bold;">الراتب</mat-label>
+            <input matInput style="color: black; text-align: center;  width: 100%;" [value]="newSalary" [(ngModel)]="newSalary">
+        </mat-form-field><br>
+
+        <mat-form-field style="margin-right: 5px; margin-left: 5px; margin-top: 20px; text-align: center;">
+            <mat-label style="color: black; font-size: large; font-weight: bold; width: 90%; ">وقت الحضور القديم</mat-label>
+            <input matInput [disabled]="true" style="color: black; text-align: center;  width: 100%;" [value]="Employee.AttendanceTime">
+        </mat-form-field>
+        <mat-form-field style="margin-right: 5px; margin-left: 5px; margin-top: 20px; text-align: center;">
+            <mat-label style="color: black; font-size: large; font-weight: bold; width: 90%; ">وقت الحضور</mat-label>
+            <input matInput style="color: black; text-align: center;  width: 100%;" [value]="newAttendTime" [(ngModel)]="newAttendTime">
+        </mat-form-field><br>
+
+        <mat-form-field style="margin-right: 5px; margin-left: 5px; margin-top: 20px; text-align: center;">
+            <mat-label style="color: black; font-size: large; font-weight: bold; width: 90%; ">وقت ألخروج القديم</mat-label>
+            <input matInput [disabled]="true" style="color: black; text-align: center;  width: 100%;" [value]="Employee.LeaveTime" >
+        </mat-form-field>
+        <mat-form-field style="margin-right: 5px; margin-left: 5px; margin-top: 20px; text-align: center;">
+            <mat-label style="color: black; font-size: large; font-weight: bold; width: 90%; ">وقت الخروج</mat-label>
+            <input matInput style="color: black; text-align: center;  width: 100%;" [value]="newLeaveTime" [(ngModel)]="newLeaveTime">
+        </mat-form-field><br>
+
+        <p style="color:darkred">{{Message}}</p>
+
+        <button mat-raised-button color="primary" style="width: 80%; margin: auto;" (click)="save()">حفظ</button>
+    </div>
+</div>

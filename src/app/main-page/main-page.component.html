@@ -1,0 +1,75 @@
+<div class="container"> 
+    <app-header></app-header>
+    <div class="form">
+        <h1>دوام الموظفين</h1>
+        <mat-form-field appearance="fill" style="width: 80%; margin: auto;">
+            <mat-label>اختر الموظف</mat-label>
+            <mat-select style="width: 50%;" [(ngModel)]="Employee" name="food" (ngModelChange)="onChange($event)">
+            <mat-option *ngFor="let Emp of Employees" [value]="Emp">
+                {{Emp.FirstName}} {{Emp.LastName}}
+            </mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="fill" style="width: 80%; margin: auto;">
+            <mat-label>اختر وقت الدوام</mat-label>
+            <mat-select style="width: 50%;" [(ngModel)]="SelectedAttendanceTime" name="food" (ngModelChange)="onChange($event)">
+                <mat-option *ngFor="let time of AttendancesTimes" [value]="time">
+                    {{time}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="fill" style="width: 80%; margin: auto;">
+            <mat-label>Select Start Date</mat-label>
+            <input matInput  [matDatepicker]="picker1" (dateChange)="onChangeDate()" [(ngModel)]="StartDate">
+            <mat-datepicker-toggle matSuffix [for]="picker1" ></mat-datepicker-toggle>
+            <mat-datepicker #picker1 color="primary" ngDefaultControl ></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field appearance="fill" style="width: 80%; margin: auto;">
+            <mat-label >Select End Date</mat-label>
+            <input matInput [matDatepicker]="picker2" (dateChange)="onChangeDate()" [(ngModel)]="EndDate">
+            <mat-datepicker-toggle matSuffix [for]="picker2" ></mat-datepicker-toggle>
+            <mat-datepicker #picker2 color="primary" ngDefaultControl ></mat-datepicker>
+        </mat-form-field>
+        <button mat-button style="width: 80%; margin: auto;" (click)="getAttendances()">GET</button>
+        <br>
+        <br>
+        <mat-spinner *ngIf="loading" style="margin: auto;"></mat-spinner>
+        <br>
+        <br>
+        <button mat-button style="width: 80%; margin: auto;" printSectionId="printingArea" ngxPrint>Print</button>
+
+        <!-- {{Employee.id}} {{start}} {{end}} -->
+        <br><br>
+        <h2 style="color:darkblue;">{{getHoursLateText(MinutesCounter)}} </h2> 
+        <br><br>
+        <h2 style="color: red;">{{Message}}</h2> 
+        
+    </div>
+    <div class="result" id="printingArea">
+        <h4 style="width: 80%; margin: auto;">جدول الدوام</h4>
+        <table mat-table class="resultTable">
+            <tr>
+                <td style="font-size: large;">التاريخ</td>
+                <td style="font-size: large;">اليوم</td>
+                <td style="font-size: large;">الوقت</td>
+                <td style="font-size: large;">الحالة</td>
+                <td style="font-size: large;">مدة التاخير</td>
+                <td style="font-size: large;">اجازة</td>
+                <td style="font-size: large;">استئذان</td>
+                <td style="font-size: large;">مدة الاستئذان</td>
+                <td style="font-size: large;">التاخير</td>
+            </tr>
+            <tr *ngFor="let wd of WorkDays">
+                <td>{{getStringDate(wd.Date)}}</td>
+                <td>{{getWeekDay(wd.Date)}}</td>
+                <td>{{wd.Attendance.Time}}</td>
+                <td style="font-size: medium;" [ngStyle]="{'color':setStatusColor(getStatus(wd))}">{{getStatus(wd)}}</td>
+                <td style="font-size: medium;">{{getLateMinutesText(wd.LateMinutes)}}</td>
+                <td style="font-size: medium;">{{wd.VacationText}}</td>
+                <td style="font-size: medium;">{{getExitStatus(wd)}}</td>
+                <td style="font-size: medium;">{{getExiteMinutesText(wd.ExitMinutes)}}</td>
+                <td style="font-size: medium;">{{getExiteMinutesText(wd.TotalLateMinutes)}}</td>
+            </tr>
+        </table>
+    </div>
+</div>

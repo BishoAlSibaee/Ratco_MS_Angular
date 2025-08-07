@@ -1,0 +1,23 @@
+<div class="container"> 
+    <app-header></app-header>
+    <div class="form">
+        <table mat-table class="resultTable">
+            <tr>
+                <td style="font-size: large;">رقم</td>
+                <td style="font-size: large;">الاسم</td>
+                <td style="font-size: large;">وقت الحضور</td>
+                <td style="font-size: large;">وقت الخروج</td>
+                <td style="font-size: large;">الراتب</td>
+                <td style="font-size: large;">تعديل</td>
+            </tr>
+            <tr *ngFor="let emp of Employees">
+                <td style="font-size: medium;">{{emp.id}}</td>
+                <td style="font-size: medium;">{{emp.FirstName}} {{emp.LastName}}</td>
+                <td style="font-size: medium;">{{emp.AttendanceTime}}</td>
+                <td style="font-size: medium;">{{emp.LeaveTime}}</td>
+                <td style="font-size: medium;">{{emp.Salary}}</td>
+                <td style="font-size: medium;"><button (click)="updateEmployee(emp)">تعديل</button></td>
+            </tr>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,62 @@
+export class ExitRequest {
+    Auth1:any
+    Auth1Date:any
+    Auth1ID:any
+    Auth1Note:any
+    Auth2:any
+    Auth2Date:any
+    Auth2ID:any
+    Auth2Note:any
+    Auth3:any
+    Auth3Date:any
+    Auth3ID:any
+    Auth3Note:any
+    Auth4:any
+    Auth4Date:any
+    Auth4ID:any
+    Auth4Note:any
+    Auth5:any
+    Auth5Date:any
+    Auth5ID:any
+    Auth5Note:any
+    Auth6:any
+    Auth6Date:any
+    Auth6ID:any
+    Auth6Note:any
+    Auth7:any
+    Auth7Date:any
+    Auth7ID:any
+    Auth7Note:any
+    Auth8:any
+    Auth8Date:any
+    Auth8ID:any
+    Auth8Note:any
+    Auth9:any
+    Auth9Date:any
+    Auth9ID:any
+    Auth9Note:any
+    Auth10:any
+    Auth10Date:any
+    Auth10ID:any
+    Auth10Note:any
+    DirectManager:any
+    DirectManagerName:any
+    EmpID:any
+    Name:any
+    JobNumber:any
+    Notes:any
+    Date:any
+    Time:any
+    BackTime:any
+    Status:any
+    id:any
+
+    getExitMinutes() {
+        let start = new Date(this.Date+" "+this.Time)
+        let end = new Date(this.Date+" "+this.BackTime)
+        let defrence = end.getTime() - start.getTime()
+        let seconds = Math.floor(defrence / 1000)
+        let minutes = Math.floor(seconds / 60 )
+        return minutes
+    }
+}

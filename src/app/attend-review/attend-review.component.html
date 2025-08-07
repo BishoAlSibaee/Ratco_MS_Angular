@@ -1,0 +1,178 @@
+<div class="container"> 
+    <app-header></app-header>
+    <div class="form">
+        <h1>دوام الموظفين</h1>
+        <mat-form-field appearance="fill" style="width: 80%; margin: auto;">
+            <mat-label>اختر الموظف</mat-label>
+            <mat-select style="width: 50%;" [(ngModel)]="Employee" name="food" (ngModelChange)="onChange($event)">
+            <mat-option *ngFor="let Emp of Employees" [value]="Emp">
+                {{Emp.FirstName}} {{Emp.LastName}}
+            </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" style="width: 80%; margin: auto;">
+            <mat-label>اختر الشهر</mat-label>
+            <mat-select style="width: 50%;" [(ngModel)]="Month" name="food" (ngModelChange)="onChange($event)">
+            <mat-option *ngFor="let month of Months" [value]="month">
+                {{month}}
+            </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" style="width: 80%; margin: auto;">
+            <mat-label>اختر السنة</mat-label>
+            <mat-select style="width: 50%;" [(ngModel)]="Year" name="food" (ngModelChange)="onChange($event)">
+            <mat-option *ngFor="let year of Years" [value]="year">
+                {{year}}
+            </mat-option>
+            </mat-select>
+        </mat-form-field>
+        <button mat-raised-button color="primary" style="width: 80%; margin: auto;" (click)="getAttendances()">GET</button>
+        <br>
+        <br>
+        <mat-spinner *ngIf="loading" style="margin: auto; width: 40px; height: 40px;"></mat-spinner>
+        <br>
+        <button mat-fab color="primary" style=" margin: auto;" printSectionId="printingArea" ngxPrint><mat-icon>print</mat-icon></button>
+        <br><br>
+        <h2 style="color: darkred;">{{Message}}</h2> 
+        
+        
+    </div>
+    <div class="result" id="printingArea">
+        <h4 style="width: 80%; margin: auto;">جدول الدوام</h4>
+        <table mat-table class="resultTable">
+            <tr>
+                <td style="font-size: large;">الموظف</td>
+                <td style="font-size: large;">التاريخ</td>
+                <td style="font-size: large;">وقت الحضور</td>
+                <td style="font-size: large;">تاخير</td>
+                <td style="font-size: large;">مدة التاخير</td>
+                <td style="font-size: large;">غياب</td>
+                <td style="font-size: large;">اجازة</td>
+                <td style="font-size: large;">حالة اليوم</td>
+                <td style="font-size: large;">تبرير</td>
+                <td style="font-size: large;">تبرير الموظف</td>
+                <td style="font-size: large;">موافقة المدير</td>
+                <td style="font-size: large;">ملاحظات المدير</td>
+                <td style="font-size: large;">النتيجة</td>
+            </tr>
+            <tr *ngFor="let wd of WorkDays">
+                <td style="font-size: medium;">{{Employee.FirstName}} {{Employee.LastName}}</td>
+                <td style="font-size: medium;">{{wd.Date}}</td>
+                <td style="font-size: medium;">{{wd.AttendTime}}</td>
+                <td style="font-size: medium;" [ngStyle]="{'color':setLateStatusColor(wd.Late)}">{{getIsLate(wd)}}</td>
+                <td style="font-size: medium;">{{getLateMinutes(wd)}}</td>
+                <td style="font-size: medium;" [ngStyle]="{'color':setAbsenceStatusColor(wd.Absence)}">{{getIsAbsence(wd)}}</td>
+                <td style="font-size: medium;" [ngStyle]="{'color':setStatusColor(wd.Vacation)}">{{getIsVacation(wd)}}</td>
+                <td style="font-size: medium;">{{wd.Result}}</td>
+                <td style="font-size: medium;" [ngStyle]="{'color':setStatusColor(wd.Excused)}">{{getIsExcused(wd)}}</td>
+                <td style="font-size: medium;">{{wd.Excuse}}</td>
+                <td style="font-size: medium;" [ngStyle]="{'color':setStatusColor(wd.ManagerApprove)}">{{getIsAccepted(wd)}}</td>
+                <td style="font-size: medium;">{{wd.ManagerReview}}</td>
+                <td style="font-size: medium;">{{getResult(wd)}}</td>
+            </tr>
+        </table>
+
+        <div class="result" *ngIf="resultVisible">
+            <mat-form-field style="margin-right: 5px; margin-left: 5px; margin-top: 20px;">
+                <mat-label style="color: black; font-size: large; font-weight: bold;">الراتب</mat-label>
+                <input matInput placeholder="0" value="{{Employee.Salary}}" [disabled]="true" style="color: black;">
+            </mat-form-field><br>
+            <mat-form-field style="margin-right: 5px; margin-left: 5px; margin-top: 20px;">
+                <mat-label style="color: darkgreen; font-size: large; font-weight: bold;">الحضور</mat-label>
+                <input matInput placeholder="0" value="{{Attend}}" [disabled]="true" style="color: darkgreen;">
+            </mat-form-field>
+            <mat-form-field style="margin-right: 5px; margin-left: 5px; margin-top: 20px;">
+                <mat-label style="color: darkblue; font-size: large; font-weight: bold;">اجازة</mat-label>
+                <input matInput placeholder="0" value="{{Vacation}}" [disabled]="true" style="color: darkblue;">
+            </mat-form-field>
+            <mat-form-field style="margin-right: 5px; margin-left: 5px; margin-top: 20px;">
+                <mat-label style="color: darkred; font-size: large; font-weight: bold;">الغياب</mat-label>
+                <input matInput placeholder="0" value="{{Absence}}" [disabled]="true" style="color: darkred;" >
+            </mat-form-field>
+            <mat-form-field style="margin-right: 5px; margin-left: 5px; margin-top: 20px;">
+                <mat-label style="color: orange; font-size: large; font-weight: bold;">أيام التأخير</mat-label>
+                <input matInput placeholder="0" value="{{Late}}" [disabled]="true" style="color: orange;">
+            </mat-form-field>
+            <mat-form-field style="margin-right: 5px; margin-left: 5px; margin-top: 20px;">
+                <mat-label style="color: orange; font-size: large; font-weight: bold;">مجموع التأخير</mat-label>
+                <input matInput placeholder="0" value="{{LateHours}}:{{LateMinutesRemain}}" [disabled]="true" style="color: orange;">
+            </mat-form-field><br><br>
+
+            <mat-form-field style="margin-right: 5px; margin-left: 5px;">
+                <mat-label style="color: black; font-size: large; font-weight: bold;">خصم الغياب</mat-label>
+                <input matInput placeholder="0" value="{{AbsenceDeduct}}" [(ngModel)]="AbsenceDeduct">
+            </mat-form-field>
+            <mat-form-field style="margin-right: 5px; margin-left: 5px;">
+                <mat-label style="color: black; font-size: large; font-weight: bold;">خصم التأخير</mat-label>
+                <input matInput placeholder="0" value="{{LateDeduct}}" [(ngModel)]="LateDeduct">
+            </mat-form-field><br><br>
+            <mat-form-field style="margin-right: 5px; margin-left: 5px;">
+                <mat-label style="color: black; font-size: large; font-weight: bold;">خصم السلف</mat-label>
+                <input matInput placeholder="0" value="{{AdvancePaymentDeduct}}" [(ngModel)]="AdvancePaymentDeduct">
+            </mat-form-field>
+
+            <mat-form-field style="margin-right: 5px; margin-left: 5px;">
+                <mat-label style="color: black; font-size: large; font-weight: bold;">خصم العهد</mat-label>
+                <input matInput placeholder="0" value="{{CustodyDeduct}}" [(ngModel)]="CustodyDeduct">
+            </mat-form-field><br><br>
+
+            <mat-form-field style="margin-right: 5px; margin-left: 5px;">
+                <mat-label style="color: black; font-size: large; font-weight: bold;">مجموع الخصومات</mat-label>
+                <input matInput placeholder="0" value="{{setDeductTotal()}}" [disabled]="true">
+            </mat-form-field>
+            <mat-form-field style="margin-right: 5px; margin-left: 5px;">
+                <mat-label style="color: black; font-size: large; font-weight: bold;">الراتب بعد الخصم</mat-label>
+                <input matInput placeholder="0" value="{{setSalaryAfterDeduct()}}" [disabled]="true">
+            </mat-form-field><br><br>
+
+            <mat-form-field style="margin-right: 5px; margin-left: 5px;">
+                <mat-label style="color: black; font-size: large; font-weight: bold;">ملاحظات</mat-label>
+                <input matInput placeholder="ملاحظات" value="{{Notes}}" [(ngModel)]="Notes">
+            </mat-form-field>
+    
+            <button mat-raised-button color="warn" style="width: 80%; margin: auto; margin-bottom: 20px;" (click)="saveSalaryReport()">حفظ</button>
+        </div>
+
+        <div class="result" *ngIf="resultVisibleOld">
+            <mat-form-field style="margin-right: 5px; margin-left: 5px; margin-top: 20px;">
+                <mat-label style="color: black; font-size: large; font-weight: bold;">الراتب</mat-label>
+                <input matInput placeholder="{{Employee.Salary}}" value="{{Employee.Salary}}" [disabled]="true" style="color: black;" [(ngModel)]="Employee.Salary">
+            </mat-form-field><br>
+            <mat-form-field style="margin-right: 5px; margin-left: 5px; margin-top: 20px;">
+                <mat-label style="color: darkred; font-size: large; font-weight: bold;">الغياب</mat-label>
+                <input matInput placeholder="{{SalaryReport.Absence}}" value="{{SalaryReport.Absence}}" [(ngModel)]="SalaryReport.Absence" [disabled]="true" style="color: darkred;">
+            </mat-form-field>
+            <mat-form-field style="margin-right: 5px; margin-left: 5px; margin-top: 20px;">
+                <mat-label style="color: orange; font-size: large; font-weight: bold;">مجموع التأخير</mat-label>
+                <input matInput placeholder="{{SalaryReport.Late}}" value="{{SalaryReport.Late}}" [(ngModel)]="SalaryReport.Late" [disabled]="true" style="color: orange;">
+            </mat-form-field><br><br>
+            <mat-form-field style="margin-right: 5px; margin-left: 5px;">
+                <mat-label style="color: black; font-size: large; font-weight: bold;">خصم الغياب</mat-label>
+                <input matInput placeholder="{{SalaryReport.AbsencePenalty}}" value="{{SalaryReport.AbsencePenalty}}" [(ngModel)]="SalaryReport.AbsencePenalty" [disabled]="true">
+            </mat-form-field>
+            <mat-form-field style="margin-right: 5px; margin-left: 5px;">
+                <mat-label style="color: black; font-size: large; font-weight: bold;">خصم التأخير</mat-label>
+                <input matInput placeholder="{{SalaryReport.LatePenalty}}" value="{{SalaryReport.LatePenalty}}" [(ngModel)]="SalaryReport.LatePenalty" [disabled]="true">
+            </mat-form-field>
+            <mat-form-field style="margin-right: 5px; margin-left: 5px;">
+                <mat-label style="color: black; font-size: large; font-weight: bold;">خصم السلف</mat-label>
+                <input matInput placeholder="{{SalaryReport.AdvancePenalty}}" value="{{SalaryReport.AdvancePenalty}}" [(ngModel)]="SalaryReport.AdvancePenalty" [disabled]="true">
+            </mat-form-field>
+            <mat-form-field style="margin-right: 5px; margin-left: 5px;">
+                <mat-label style="color: black; font-size: large; font-weight: bold;">خصم العهد</mat-label>
+                <input matInput placeholder="{{SalaryReport.CustodyPenalty}}" value="{{SalaryReport.CustodyPenalty}}" [(ngModel)]="SalaryReport.CustodyPenalty" [disabled]="true">
+            </mat-form-field>
+            <mat-form-field style="margin-right: 5px; margin-left: 5px;">
+                <mat-label style="color: black; font-size: large; font-weight: bold;">مجموع الخصومات</mat-label>
+                <input matInput placeholder="0" value="{{SalaryReport.Total}}" [(ngModel)]="SalaryReport.Total" [disabled]="true">
+            </mat-form-field>
+            <mat-form-field style="margin-right: 5px; margin-left: 5px;">
+                <mat-label style="color: black; font-size: large; font-weight: bold;">الراتب بعد الخصم</mat-label>
+                <input matInput placeholder="0" value="{{SalaryReport.SalaryAfterPenalty}}" [(ngModel)]="SalaryReport.SalaryAfterPenalty" [disabled]="true">
+            </mat-form-field>
+        </div>
+
+    </div>
+</div>

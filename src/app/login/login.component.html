@@ -1,0 +1,26 @@
+<div class="container">
+    <app-header></app-header>
+    <div class="form">
+        <h2>تسجيل الدخول</h2>
+        <mat-form-field appearance="fill" style="width: 80%; margin: auto;">
+            <mat-label>اختر القسم </mat-label>
+            <mat-select style="width: 50%;" [(ngModel)]="Department" name="food" (ngModelChange)="onChange($event)">
+                <mat-option *ngFor="let dep of Departments" [value]="dep">
+                    {{dep.Department}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="fill" style="width: 80%; margin: auto;">
+            <mat-label>المستخدم</mat-label>
+            <input matInput placeholder="المستخدم" [(ngModel)]="User" required>
+        </mat-form-field>
+        <mat-form-field appearance="fill" style="width: 80%; margin: auto;">
+            <mat-label>كلمة المرور</mat-label>
+            <input matInput type="password" placeholder="كلمة المرور" [(ngModel)]="Password" required>
+        </mat-form-field>
+        <button mat-button style="width: 80%; margin: auto;" color="primary" (click)="login()">Login</button>
+        <br><br>
+        <h2 style="color: red;">{{Message}}</h2> 
+    </div>
+
+</div>
